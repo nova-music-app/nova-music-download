@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova Music — استمع</title>
+  <meta name="description" content="افتح هذه الأغنية في Nova Music: نزّلها تلقائياً واستمع إليها.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: #070d0a; color: #f3f5fa;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      display: grid; place-items: center; padding: 24px;
+      background-image: radial-gradient(700px 420px at 50% 0%, rgba(16,185,129,.22), transparent 65%);
+    }
+    .card {
+      width: min(440px, 100%); text-align: center;
+      background: rgba(17,26,22,.92); border: 1px solid #24382e; border-radius: 24px;
+      padding: 32px 24px; box-shadow: 0 24px 70px rgba(0,0,0,.5);
+    }
+    .logo {
+      width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 20px;
+      background: linear-gradient(135deg, #34d399, #10b981 55%, #059669);
+      display: grid; place-items: center; font-size: 30px; color: #04170c;
+    }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .track { font-size: 17px; font-weight: 700; margin: 14px 0 4px; word-break: break-word; }
+    .artist { color: #9ca3af; font-size: 14px; margin: 0 0 22px; word-break: break-word; }
+    .btn {
+      display: block; text-decoration: none; border-radius: 16px; padding: 14px 18px;
+      font-weight: 700; font-size: 15px; margin-top: 12px;
+    }
+    .btn--primary { background: linear-gradient(135deg, #34d399, #10b981 55%, #059669); color: #04170c; }
+    .btn--ghost { border: 1px solid #24382e; color: #e5e7eb; background: #18241e; }
+    .hint { color: #9ca3af; font-size: 12px; line-height: 1.8; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">♪</div>
+    <h1>Nova Music</h1>
+    <p class="track" id="track-title">أغنية</p>
+    <p class="artist" id="track-artist"></p>
+
+    <a class="btn btn--primary" id="open-btn" href="#">فتح في Nova Music</a>
+    <a class="btn btn--ghost" id="install-btn"
+       href="https://github.com/nova-music-app/nova-music-download/releases/latest/download/Nova-Music-Setup-1.0.13.exe">
+      تحميل Nova Music للويندوز
+    </a>
+
+    <p class="hint">
+      إذا كان التطبيق مثبّتاً على جهازك سيفتح تلقائياً وينزّل هذه الأغنية ثم يشغّلها.<br>
+      إذا لم يفتح شيء، حمّل التطبيق أولاً ثم عاود الضغط على زر الاستماع.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var title = (params.get('t') || '').slice(0, 200).trim();
+      var artist = (params.get('a') || '').slice(0, 200).trim();
+      var titleEl = document.getElementById('track-title');
+      var artistEl = document.getElementById('track-artist');
+      if (title) titleEl.textContent = title;
+      if (artist) artistEl.textContent = artist;
+
+      var deepLink = 'nova://listen?t=' + encodeURIComponent(title) + '&a=' + encodeURIComponent(artist);
+      document.getElementById('open-btn').setAttribute('href', deepLink);
+
+      // محاولة فتح التطبيق تلقائياً (المتصفح قد يطلب تأكيداً)
+      setTimeout(function () {
+        if (title) window.location.href = deepLink;
+      }, 800);
+    })();
+  </script>
+</body>
+</html>
