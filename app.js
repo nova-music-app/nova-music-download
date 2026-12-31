@@ -1,7 +1,7 @@
 (() => {
   const FALLBACK_REPO = 'nova-music-app/nova-music-download';
-  const ASSET_NAME = 'Nova-Music-Setup-1.0.13.exe';
-  const FALLBACK_VERSION = '1.0.13';
+  const ASSET_NAME = 'Nova-Music-Setup-1.0.14.exe';
+  const FALLBACK_VERSION = '1.0.14';
   const CACHE_KEY = 'nova-releases-cache-v10';
   const CACHE_TTL = 10 * 60 * 1000;
 
